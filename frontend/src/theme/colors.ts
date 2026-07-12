@@ -1,0 +1,63 @@
+export type ColorScheme = "light" | "dark";
+
+export const palette = {
+  light: {
+    surface: "#F5F6F8",
+    onSurface: "#1A1B20",
+    surfaceSecondary: "#FFFFFF",
+    onSurfaceSecondary: "#3C3D42",
+    surfaceTertiary: "#EAEBEF",
+    onSurfaceTertiary: "#5F6065",
+    surfaceInverse: "#202124",
+    onSurfaceInverse: "#FFFFFF",
+    brand: "#FF6500",
+    brandPrimary: "#FF6500",
+    onBrandPrimary: "#FFFFFF",
+    brandSecondary: "#FF9900",
+    onBrandSecondary: "#202124",
+    brandTertiary: "#FFEFE5",
+    onBrandTertiary: "#CC5200",
+    success: "#00A650",
+    onSuccess: "#FFFFFF",
+    warning: "#FFB300",
+    error: "#E53935",
+    onError: "#FFFFFF",
+    info: "#424242",
+    border: "#E0E0E0",
+    borderStrong: "#BDBDBD",
+    divider: "#EEEEEE",
+    overlay: "rgba(0,0,0,0.4)",
+  },
+  dark: {
+    surface: "#121212",
+    onSurface: "#E8EAED",
+    surfaceSecondary: "#1E1E1E",
+    onSurfaceSecondary: "#BDBDBD",
+    surfaceTertiary: "#2C2C2C",
+    onSurfaceTertiary: "#9E9E9E",
+    surfaceInverse: "#E8EAED",
+    onSurfaceInverse: "#121212",
+    brand: "#FF7A26",
+    brandPrimary: "#FF7A26",
+    onBrandPrimary: "#121212",
+    brandSecondary: "#FFB233",
+    onBrandSecondary: "#121212",
+    brandTertiary: "#4A2400",
+    onBrandTertiary: "#FFC099",
+    success: "#00C853",
+    onSuccess: "#121212",
+    warning: "#FFCA28",
+    error: "#EF5350",
+    onError: "#121212",
+    info: "#9E9E9E",
+    border: "#333333",
+    borderStrong: "#555555",
+    divider: "#252525",
+    overlay: "rgba(0,0,0,0.6)",
+  },
+};
+
+export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48 };
+export const radius = { sm: 4, md: 8, lg: 16, pill: 999 };
+
+export type ThemeColors = typeof palette.light;
