@@ -1,0 +1,200 @@
+{
+  "app_name": "ShopLab",
+  "personality": "2 Material You / Expressive (Utility-Focused Variant)",
+  "personality_one_liner": "A highly realistic, conversion-driven e-commerce experience leveraging Material Design principles with fluid animations, building trust through clear hierarchy and a vibrant, energetic brand color.",
+  "color": {
+    "light": {
+      "surface": "#F5F6F8",
+      "onSurface": "#1A1B20",
+      "surfaceSecondary": "#FFFFFF",
+      "onSurfaceSecondary": "#3C3D42",
+      "surfaceTertiary": "#EAEBEF",
+      "onSurfaceTertiary": "#5F6065",
+      "surfaceInverse": "#202124",
+      "onSurfaceInverse": "#FFFFFF",
+      "brand": "#FF6500",
+      "brandPrimary": "#FF6500",
+      "onBrandPrimary": "#FFFFFF",
+      "brandSecondary": "#FF9900",
+      "onBrandSecondary": "#202124",
+      "brandTertiary": "#FFEFE5",
+      "onBrandTertiary": "#CC5200",
+      "success": "#00A650",
+      "onSuccess": "#FFFFFF",
+      "warning": "#FFB300",
+      "onWarning": "#202124",
+      "error": "#E53935",
+      "onError": "#FFFFFF",
+      "info": "#424242",
+      "onInfo": "#FFFFFF",
+      "border": "#E0E0E0",
+      "borderStrong": "#BDBDBD",
+      "divider": "#EEEEEE"
+    },
+    "dark": {
+      "surface": "#121212",
+      "onSurface": "#E8EAED",
+      "surfaceSecondary": "#1E1E1E",
+      "onSurfaceSecondary": "#BDBDBD",
+      "surfaceTertiary": "#2C2C2C",
+      "onSurfaceTertiary": "#9E9E9E",
+      "surfaceInverse": "#E8EAED",
+      "onSurfaceInverse": "#121212",
+      "brand": "#FF7A26",
+      "brandPrimary": "#FF7A26",
+      "onBrandPrimary": "#121212",
+      "brandSecondary": "#FFB233",
+      "onBrandSecondary": "#121212",
+      "brandTertiary": "#4A2400",
+      "onBrandTertiary": "#FFC099",
+      "success": "#00C853",
+      "onSuccess": "#121212",
+      "warning": "#FFCA28",
+      "onWarning": "#121212",
+      "error": "#EF5350",
+      "onError": "#121212",
+      "info": "#9E9E9E",
+      "onInfo": "#121212",
+      "border": "#333333",
+      "borderStrong": "#555555",
+      "divider": "#252525"
+    }
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Roboto Flex",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Adhere strictly to an 8pt grid. Product grids use 'md' gaps (12pt). Cards should have generous 'lg' padding. Buttons must have a comfortable touch target (min 48pt height).",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 4,
+    "md": 8,
+    "lg": 16,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "MaterialCommunityIcons",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": [
+      "Use solid surfaceSecondary with elevation shadows for sticky headers in e-commerce to ensure max readability."
+    ],
+    "dont's": [
+      "Avoid glassmorphism. Use Material elevation to distinguish surfaces and layers. High readability is paramount."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "solid surfaceSecondary",
+      "android": "solid surfaceSecondary",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Home",
+      "purpose": "A highly converting storefront with promotional carousels, category pills, and a personalized product grid.",
+      "states": {
+        "loading": "Skeleton UI replicating the card grid and banner shapes.",
+        "empty": "N/A - E-commerce home is never empty.",
+        "error": "Illustration of a broken package with 'Tentar novamente' button."
+      },
+      "layout": "Sticky search header at the top (expands on tap). Full-width hero banner carousel (auto-scrolling). Horizontal scrollable category chips. 2-column masonry or grid for 'Recomendados para você' product cards. Product cards show image, price (highlighted), rating, and a FAB to add to cart."
+    },
+    {
+      "name": "ProductDetail (PDP)",
+      "purpose": "Showcase the product with large imagery, clear pricing, simulated reviews, and a sticky buy button.",
+      "states": {
+        "loading": "Full-screen spinner with 'Carregando detalhes...'",
+        "empty": "N/A",
+        "error": "Error state with retry."
+      },
+      "layout": "Image carousel covering the top 40%. Title, rating (stars), and Price block below. Expandable sections for Description and Reviews. Horizontal list for 'Produtos Relacionados'. Fixed bottom container wrapped in a safe area with a full-width 'Comprar Agora' primary CTA."
+    },
+    {
+      "name": "CheckoutFlow",
+      "purpose": "Frictionless multi-step checkout: Cart -> Address/Freight -> Payment.",
+      "states": {
+        "loading": "Spinner over semi-transparent overlay when processing payment.",
+        "empty": "Cart empty illustration ('Seu carrinho está vazio') with 'Ir às compras' button.",
+        "error": "Payment failed toast or alert."
+      },
+      "layout": "Cart items as horizontal list rows. Sticky 'Continuar' bottom CTA. Freight options shown as selectable radio cards with delivery time and price. Payment methods (PIX, Cartão, Boleto) as an accordion or a grid of selectable outlined cards. PIX generates a simulated QR code."
+    },
+    {
+      "name": "OrderTimeline",
+      "purpose": "Simulated real-time tracking of the order through 8 detailed stages.",
+      "states": {
+        "loading": "Skeleton text lines.",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Header shows ETA and Order ID. Vertical step-by-step progress indicator. Active steps use brandPrimary and bold text. Completed steps use success color. Future steps grayed out. Map or delivery illustration at the top for visual richness."
+    },
+    {
+      "name": "ResearcherDashboard",
+      "purpose": "Admin view behind auth to see simulation analytics.",
+      "states": {
+        "loading": "Dashboard skeleton.",
+        "empty": "No data collected yet message.",
+        "error": "Failed to load metrics."
+      },
+      "layout": "Clean, utility-first Material cards. Top row: Key KPIs (conversion rate, avg time). Middle: Simulated bar/line charts using basic RN components or simple SVG. Bottom: Heatmap mockups and 'Exportar Relatório' CTA."
+    }
+  ],
+  "images": {
+    "home_banner_1": {
+      "url": "https://images.unsplash.com/photo-1483985988355-763728e1935b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxmYXNoaW9uJTIwZWNvbW1lcmNlJTIwYmFubmVyJTIwbGlmZXN0eWxlfGVufDB8fHx8MTc4Mzg4NDMwM3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "Woman holding shopping bags"
+    },
+    "home_banner_2": {
+      "url": "https://images.unsplash.com/photo-1539278383962-a7774385fa02?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxmYXNoaW9uJTIwZWNvbW1lcmNlJTIwYmFubmVyJTIwbGlmZXN0eWxlfGVufDB8fHx8MTc4Mzg4NDMwM3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "Laptop displaying ecommerce site"
+    },
+    "product_mock_1": {
+      "url": "https://images.unsplash.com/photo-1755719401938-35c1b24f6d15?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwbW9kZXJuJTIwZWxlY3Ryb25pY3MlMjBoZWFkcGhvbmVzJTIwb24lMjBjbGVhbiUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzgzODg0MzAzfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Modern black headphones on clean background"
+    },
+    "product_mock_2": {
+      "url": "https://images.unsplash.com/photo-1782514363242-120316ab1684?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwc2tpbmNhcmUlMjBwcm9kdWN0JTIwaXNvbGF0ZWR8ZW58MHx8fHwxNzgzODg0MzAzfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Premium skincare product on beige background"
+    }
+  },
+  "haptics": {
+    "button_press": "light",
+    "add_to_cart": "medium",
+    "tab_change": "selection",
+    "payment_success": "success",
+    "timeline_step_reach": "medium"
+  },
+  "instructions_to_main_agent": [
+    "Design specifically for Brazilian Portuguese (`Carrinho`, `Buscar`, `Comprar Agora`).",
+    "At the end of the checkout simulation, clearly present a Research Consent Screen stating 'Isto é uma pesquisa, nenhuma compra real foi efetuada'.",
+    "Implement an 8-stage vertical order tracking timeline with active status, utilizing icons (e.g., box, truck) for each step.",
+    "Use solid background for sticky headers and bottom tabs (no glassmorphism), as e-commerce apps like Amazon/Shopee rely on extreme readability and high performance.",
+    "For the researcher dashboard, wrap it in a separate stack with simple mocked charts (can be built via simple View bars) and export options.",
+    "Ensure 'success' color (green) is aggressively used for discounts, coupons, and free shipping (`Frete Grátis`) to replicate Mercado Livre's conversion patterns.",
+    "Use standard Material bottom sheet (`@gorhom/bottom-sheet`) for shipping options and coupon entry."
+  ]
+}
